@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+ * Design System Tokens — Developer Profiler / Crisp Light Theme (Light Mode Only).
+ * Neutral zinc surfaces, sharp hairline borders, carbon primary, surgical cobalt accent,
+ * and IBM Plex Sans + JetBrains Mono typography (from ui-ux-pro-max Developer Mono + Minimal Light).
+ */
+:root {
+  /* Surface & Text */
+  --color-background: #FAFAFA;
+  --color-foreground: #18181B;
+  --color-ink: #18181B;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #18181B;
+  --color-muted: #F4F4F5;
+  --color-muted-foreground: #52525B;
+  --color-border: #E4E4E7;
+  --color-border-strong: #D4D4D8;
+
+  /* Brand & Interactive */
+  --color-primary: #18181B;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #3F3F46;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #2563EB;
+  --color-on-accent: #FFFFFF;
+  --color-destructive: #DC2626;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #18181B;
+
+  /* Bar Visualization State Colors (Color + Texture + Badge) */
+  --bar-default: #52525B;
+  --bar-comparing: #D97706;
+  --bar-swapping: #E11D48;
+  --bar-sorted: #059669;
+  --bar-found: #2563EB;
+  --bar-eliminated: #A1A1AA;
+
+  /* Code Trace Panel */
+  --code-bg: #F4F4F5;
+  --code-active-bg: rgba(37, 99, 235, 0.11);
+  --code-active-border: #2563EB;
+
+  /* Typography */
+  --font-heading: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Density 8/10 Spacing Scale */
+  --space-xs: 2px;
+  --space-sm: 4px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.5;
+    scroll-padding-top: 4rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  /* Tabular numerals stop counters and indices from shifting horizontally during playback */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Explicit, high-contrast keyboard focus ring across all interactive elements */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Non-color-only visual patterns for bar states (WCAG / Colorblind-safe).
+ * Each state combines a distinct hue with a structural pattern/border treatment.
+ */
+.pattern-comparing {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+.pattern-swapping {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0.28) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.2) 0px,
+      rgba(255, 255, 255, 0.2) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+.pattern-sorted {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.3) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 6px 6px;
+}
+
+.pattern-found {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.25) 0px,
+    rgba(255, 255, 255, 0.25) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--bar-found);
+}
+
+.pattern-eliminated {
+  opacity: 0.4;
+  border: 1.5px dashed currentColor;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0.14) 0px,
+    rgba(24, 24, 27, 0.14) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
