@@ -1,7 +1,7 @@
 import type { AlgorithmCatalogEntry } from '../types/algorithm';
 
 /**
- * Central catalog of all 9 required algorithms (6 sorting + 3 searching).
+ * Central catalog of all 9 sorting and searching algorithms.
  * Maps each algorithm to its pure-TypeScript module and exported step function.
  */
 export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
@@ -13,7 +13,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/bubbleSort.ts',
     functionName: 'bubbleSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'selection',
@@ -23,7 +22,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/selectionSort.ts',
     functionName: 'selectionSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'insertion',
@@ -33,7 +31,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/insertionSort.ts',
     functionName: 'insertionSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'binary-insertion',
@@ -43,7 +40,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/binaryInsertionSort.ts',
     functionName: 'binaryInsertionSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'merge',
@@ -53,7 +49,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/mergeSort.ts',
     functionName: 'mergeSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'quick',
@@ -63,7 +58,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/sorting/quickSort.ts',
     functionName: 'quickSortSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'linear',
@@ -73,7 +67,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/searching/linearSearch.ts',
     functionName: 'linearSearchSteps',
     requiresSorted: false,
-    implemented: true,
   },
   {
     id: 'sorted-linear',
@@ -83,7 +76,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/searching/sortedLinearSearch.ts',
     functionName: 'sortedLinearSearchSteps',
     requiresSorted: true,
-    implemented: true,
   },
   {
     id: 'binary',
@@ -93,7 +85,6 @@ export const ALGORITHM_CATALOG: AlgorithmCatalogEntry[] = [
     filePath: 'src/algorithms/searching/binarySearch.ts',
     functionName: 'binarySearchSteps',
     requiresSorted: true,
-    implemented: true,
   },
 ];
 

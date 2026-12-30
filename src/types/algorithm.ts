@@ -92,6 +92,4 @@ export interface AlgorithmCatalogEntry {
   filePath: string;
   functionName: string;
   requiresSorted: boolean;
-  /** Tracks incremental phase rollout cleanly without faking incomplete algorithms. */
-  implemented: boolean;
 }

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Design System Tokens — Developer Profiler / Crisp Light Theme (Light Mode Only).
- * Neutral zinc surfaces, sharp hairline borders, carbon primary, surgical cobalt accent,
- * and IBM Plex Sans + JetBrains Mono typography (from ui-ux-pro-max Developer Mono + Minimal Light).
+ * Design System Tokens — Light Mode Theme.
+ * Neutral zinc surfaces, hairline borders, carbon primary, cobalt accent,
+ * and IBM Plex Sans + JetBrains Mono typography.
  */
 :root {
   /* Surface & Text */
